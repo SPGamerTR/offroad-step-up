@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:obj",
+  "model": "offroadstepup:models/item/tiny_tire/tiny_tire.obj",
+  "ambientocclusion": false,
+  "flip_v": true,
+  "textures": {
+    "m_065b41bc-6a01-eb40-1a66-451223251b02": "create:block/axis",
+    "m_e1072649-4739-d3ca-b1f5-9ac46503e84f": "create:block/axis_top",
+    "m_a1331e58-40a9-8096-4155-344fe1c3d5c6": "offroadstepup:block/tire/tire_0",
+    "particle": "offroadstepup:block/custom_break_particles/wheel"
+  }
+}

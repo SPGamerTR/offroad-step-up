@@ -33,7 +33,7 @@ public class CreateOffroadStepUpClient {
         // This forces Minecraft to draw the suspension and wheel, even without Flywheel visuals
         event.registerBlockEntityRenderer(
                 BlockEntitiesRegister.COMPACT_WHEEL_MOUNT.get(),
-                WheelMountRenderer::new
+                CompactWheelMountRenderer::new
         );
     }
 }

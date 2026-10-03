@@ -61,7 +61,7 @@ public class CompactWheelMountRenderer extends KineticBlockEntityRenderer<Compac
         final double springWheelPivotOffsetHor = 12.0 / 16.0;
         final double springWheelPivotOffsetVer = -2.0 / 16.0;
 
-        final double horizontalWheelPosition = 22.0 / 16.0;
+        final double horizontalWheelPosition = 6.0 / 16.0;
         final double verticalWheelPosition = -be.getLerpedExtension(partialTicks);
 
         final double teleMountHor = 0.0 / 16.0;
@@ -121,15 +121,20 @@ public class CompactWheelMountRenderer extends KineticBlockEntityRenderer<Compac
             ms.mulPose(Axis.YP.rotation((float) Math.toRadians(rotation.y)));
             ms.mulPose(Axis.ZP.rotation((float) Math.toRadians(rotation.z)));
 
-            if (tireLike.model().isPresent()) {
-                final ResourceLocation model = tireLike.model().get();
-                ms.translate(tireLike.offset().x, tireLike.offset().y, tireLike.offset().z);
-                final SuperByteBuffer wheel = CachedBuffers.partial(PartialModel.of(model), state);
+            ms.translate(tireLike.offset().x, tireLike.offset().y, tireLike.offset().z);
+
+            PartialModel partialModel = tireLike.model()
+                    .map(PartialModel::of)
+                    .orElse(null);
+
+// Only use Flywheel if a model is defined AND it successfully baked without errors
+            if (partialModel != null && partialModel.get() != null) {
+                final SuperByteBuffer wheel = CachedBuffers.partial(partialModel, state);
                 wheel.light(light)
                         .translate(-0.5f, 0.0f, -0.5f)
                         .renderInto(ms, vb);
             } else {
-                ms.translate(tireLike.offset().x, tireLike.offset().y, tireLike.offset().z);
+                // Safe fallback: renders the item directly if the model failed to bake or wasn't present
                 Minecraft.getInstance().getItemRenderer()
                         .renderStatic(
                                 itemStack,

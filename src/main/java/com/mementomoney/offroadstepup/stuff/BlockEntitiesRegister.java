@@ -12,7 +12,7 @@ public class BlockEntitiesRegister {
     public static final BlockEntityEntry<CompactWheelMountBlockEntity> COMPACT_WHEEL_MOUNT =
             REGISTRATE.blockEntity("compact_wheel_mount", CompactWheelMountBlockEntity::new)
                     .validBlock(BlocksRegister.COMPACT_WHEEL_MOUNT_BLOCK)
-                    .renderer(() -> WheelMountRenderer::new)
+                    .renderer(() -> CompactWheelMountRenderer::new)
                     .register();
 
     public static void register() {}
