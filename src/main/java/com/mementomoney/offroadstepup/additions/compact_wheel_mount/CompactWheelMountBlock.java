@@ -13,7 +13,6 @@ public class CompactWheelMountBlock extends WheelMountBlock {
 
     @Override
     public BlockEntityType<? extends WheelMountBlockEntity> getBlockEntityType() {
-        // Point to your registered BlockEntityType instead of Offroad's
         return BlockEntitiesRegister.COMPACT_WHEEL_MOUNT.get();
     }
 

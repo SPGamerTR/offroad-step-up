@@ -57,7 +57,7 @@ public class CompactWheelMountRenderer extends KineticBlockEntityRenderer<Compac
         final SuperByteBuffer springBottom = CachedBuffers.partial(OffroadPartialModels.SPRING_LOWER, blockState);
         final SuperByteBuffer springMiddle = CachedBuffers.partial(OffroadPartialModels.SPRING_MIDDLE, blockState);
 
-        final double wheelPivotOffsetHor = 10.0 / 16.0;
+        final double wheelPivotOffsetHor = 10.0 / 16.0; //Wheel in and out
         final double springWheelPivotOffsetHor = 12.0 / 16.0;
         final double springWheelPivotOffsetVer = -2.0 / 16.0;
 
@@ -67,7 +67,7 @@ public class CompactWheelMountRenderer extends KineticBlockEntityRenderer<Compac
         final double teleMountHor = 0.0 / 16.0;
         final double teleMountVer = -6.0 / 16.0;
 
-        final double springMountHor = -6.0 / 16.0;
+        final double springMountHor = -6.0 / 16.0; //Spring something offset idk
         final double springMountVer = 7.0 / 16.0;
 
         final double teleAngle = Math.atan2(verticalWheelPosition - teleMountVer, horizontalWheelPosition - wheelPivotOffsetHor - teleMountHor);
@@ -86,7 +86,7 @@ public class CompactWheelMountRenderer extends KineticBlockEntityRenderer<Compac
         // wheel & telescope
         ms.pushPose();
         ms.pushPose();
-        ms.translate(0.0, -6.0 / 16.0, 0.0);
+        ms.translate(0.0, -6.0 / 16.0, 0.0); //Back of the wheel mounting thingy
         ms.translate(0.5, 0.5, 0.5);
         ms.mulPose(Axis.XP.rotation((float) teleAngle));
         ms.translate(-0.5, -0.5, -0.5);
@@ -150,7 +150,7 @@ public class CompactWheelMountRenderer extends KineticBlockEntityRenderer<Compac
 
         // spring
         ms.pushPose();
-        ms.translate(0.5, 0.5 + springMountVer, 0.8 - springMountHor); //spring position (forwards backwards)
+        ms.translate(0.5, 0.5 + springMountVer, 0.8 - springMountHor); //Spring in and out
         ms.mulPose(Axis.XP.rotation((float) springAngle + Mth.PI / 2.0f));
         ms.translate(-0.5, -0.5 - springMountVer, -0.5 + springMountHor);
 
@@ -170,12 +170,12 @@ public class CompactWheelMountRenderer extends KineticBlockEntityRenderer<Compac
         ms.popPose();
 
         diodeLeft.light(light)
-                .translate(0.0f, 0.3f, 0.44f)
+                .translate(0.0f, 0.31f, 0.438f)
                 .color(SimColors.redstone(be.getClientSteeringSignalLeft() / 15.0f))
                 .renderInto(ms, vb);
 
         diodeRight.light(light)
-                .translate(0.0f, 0.3f, 0.44f)
+                .translate(0.0f, 0.31f, 0.438f)
                 .color(SimColors.redstone(be.getClientSteeringSignalRight() / 15.0f))
                 .renderInto(ms, vb);
         ms.popPose();
