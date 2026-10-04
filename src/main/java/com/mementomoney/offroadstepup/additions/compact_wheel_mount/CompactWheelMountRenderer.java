@@ -67,7 +67,7 @@ public class CompactWheelMountRenderer extends KineticBlockEntityRenderer<Compac
         final double teleMountHor = 0.0 / 16.0;
         final double teleMountVer = -6.0 / 16.0;
 
-        final double springMountHor = 7.0 / 16.0;
+        final double springMountHor = -6.0 / 16.0;
         final double springMountVer = 7.0 / 16.0;
 
         final double teleAngle = Math.atan2(verticalWheelPosition - teleMountVer, horizontalWheelPosition - wheelPivotOffsetHor - teleMountHor);
@@ -99,7 +99,7 @@ public class CompactWheelMountRenderer extends KineticBlockEntityRenderer<Compac
         ms.translate(0.0, verticalWheelPosition, 26.0 / 16.0 - horizontalWheelPosition);
 
         ms.translate(0.5, 0.5, 0.5);
-        ms.rotateAround(Axis.YP.rotation((float) be.getLerpedYaw(partialTicks)), 0.0F, 0.0F, (float) (-horizontalWheelPosition + 6.0 / 16.0));
+        ms.rotateAround(Axis.YP.rotation((float) be.getLerpedYaw(partialTicks)), 0.0F, 0.0F, (float) (-horizontalWheelPosition - 10.0 / 16.0));
         ms.translate(-0.5, -0.5, -0.5);
 
         teleMount.light(light).renderInto(ms, vb);
@@ -121,20 +121,15 @@ public class CompactWheelMountRenderer extends KineticBlockEntityRenderer<Compac
             ms.mulPose(Axis.YP.rotation((float) Math.toRadians(rotation.y)));
             ms.mulPose(Axis.ZP.rotation((float) Math.toRadians(rotation.z)));
 
-            ms.translate(tireLike.offset().x, tireLike.offset().y, tireLike.offset().z);
-
-            PartialModel partialModel = tireLike.model()
-                    .map(PartialModel::of)
-                    .orElse(null);
-
-// Only use Flywheel if a model is defined AND it successfully baked without errors
-            if (partialModel != null && partialModel.get() != null) {
-                final SuperByteBuffer wheel = CachedBuffers.partial(partialModel, state);
+            if (tireLike.model().isPresent()) {
+                final ResourceLocation model = tireLike.model().get();
+                ms.translate(tireLike.offset().x, tireLike.offset().y, tireLike.offset().z);
+                final SuperByteBuffer wheel = CachedBuffers.partial(PartialModel.of(model), state);
                 wheel.light(light)
                         .translate(-0.5f, 0.0f, -0.5f)
                         .renderInto(ms, vb);
             } else {
-                // Safe fallback: renders the item directly if the model failed to bake or wasn't present
+                ms.translate(tireLike.offset().x, tireLike.offset().y, tireLike.offset().z);
                 Minecraft.getInstance().getItemRenderer()
                         .renderStatic(
                                 itemStack,
@@ -155,14 +150,15 @@ public class CompactWheelMountRenderer extends KineticBlockEntityRenderer<Compac
 
         // spring
         ms.pushPose();
-        ms.translate(0.5, 0.5 + springMountVer, 0.5 - springMountHor);
+        ms.translate(0.5, 0.5 + springMountVer, 0.8 - springMountHor); //spring position (forwards backwards)
         ms.mulPose(Axis.XP.rotation((float) springAngle + Mth.PI / 2.0f));
         ms.translate(-0.5, -0.5 - springMountVer, -0.5 + springMountHor);
 
         final float springExtension = (float) springDistance;
         final float springSpan = springExtension - 4.0f / 16.0f;
 
-        springTop.light(light).renderInto(ms, vb);
+        springTop.light(light)
+                .renderInto(ms, vb);
         springMiddle.light(light)
                 .translate(0.0f, 13.0f / 16.0f, 0.0f)
                 .scale(1.0f, springSpan / (14.0f / 16.0f), 1.0f)
@@ -174,11 +170,13 @@ public class CompactWheelMountRenderer extends KineticBlockEntityRenderer<Compac
         ms.popPose();
 
         diodeLeft.light(light)
-                .color(SimColors.redstone(be.clientSteeringSignalLeft / 15.0f))
+                .translate(0.0f, 0.3f, 0.44f)
+                .color(SimColors.redstone(be.getClientSteeringSignalLeft() / 15.0f))
                 .renderInto(ms, vb);
 
         diodeRight.light(light)
-                .color(SimColors.redstone(be.clientSteeringSignalRight / 15.0f))
+                .translate(0.0f, 0.3f, 0.44f)
+                .color(SimColors.redstone(be.getClientSteeringSignalRight() / 15.0f))
                 .renderInto(ms, vb);
         ms.popPose();
     }

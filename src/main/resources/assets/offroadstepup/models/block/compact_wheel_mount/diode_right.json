@@ -9,9 +9,9 @@
 	"elements": [
 		{
 			"name": "diode",
-			"from": [1.99, 4.99, 0.99],
-			"to": [4.01, 9.01, 3.01],
-			"rotation": {"angle": 0, "axis": "y", "origin": [2, 5, 1]},
+			"from": [1.99, 4.99, 7.99],
+			"to": [4.01, 9.01, 10.01],
+			"rotation": {"angle": 0, "axis": "y", "origin": [2, 5, 8]},
 			"faces": {
 				"north": {"uv": [14, 14, 12, 13], "rotation": 90, "texture": "#2"}
 			}
@@ -52,6 +52,7 @@
 		{
 			"name": "right_diode",
 			"origin": [0, 0, 0],
+			"scope": 0,
 			"color": 0,
 			"children": [0]
 		}
