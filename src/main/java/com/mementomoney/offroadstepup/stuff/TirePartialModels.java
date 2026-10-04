@@ -9,10 +9,10 @@ import java.util.List;
 public class TirePartialModels {
     private static final List<PartialModel> KEPT_ALIVE = new ArrayList<>();
 
-    public static final PartialModel CUSTOM_TIRE = register("item/custom_tire");
+    public static final PartialModel TINY_TIRE = register("item/tiny_tire/tiny_tire_mounted");
 
     private static PartialModel register(String path) {
-        PartialModel model = PartialModel.of(ResourceLocation.fromNamespaceAndPath("offroadstepup", "item/tiny_tire/tiny_tire"));
+        PartialModel model = PartialModel.of(ResourceLocation.fromNamespaceAndPath("offroadstepup", "item/tiny_tire/tiny_tire_mounted"));
         KEPT_ALIVE.add(model);
         return model;
     }

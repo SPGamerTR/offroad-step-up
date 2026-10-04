@@ -2,6 +2,7 @@
   "loader": "neoforge:obj",
   "model": "offroadstepup:models/item/tiny_tire/tiny_tire.obj",
   "ambientocclusion": false,
+  "emissive_ambient": false,
   "flip_v": true,
   "textures": {
     "m_065b41bc-6a01-eb40-1a66-451223251b02": "create:block/axis",
