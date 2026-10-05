@@ -150,7 +150,7 @@ public class CompactWheelMountRenderer extends KineticBlockEntityRenderer<Compac
 
         // spring
         ms.pushPose();
-        ms.translate(0.5, 0.5 + springMountVer, 0.8 - springMountHor); //Spring in and out
+        ms.translate(0.5, 0.5 + springMountVer, 0.8121 - springMountHor); //Spring in and out
         ms.mulPose(Axis.XP.rotation((float) springAngle + Mth.PI / 2.0f));
         ms.translate(-0.5, -0.5 - springMountVer, -0.5 + springMountHor);
 

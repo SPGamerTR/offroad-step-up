@@ -31,7 +31,7 @@ public class BlockEntitiesRegister {
     //Experimental
     public static final BlockEntityEntry<LateralWheelMountBlockEntity> LATERAL_WHEEL_MOUNT =
             REGISTRATE.blockEntity("lateral_wheel_mount", LateralWheelMountBlockEntity::new)
-                    .validBlock(BlocksRegister.LATERAL_WHEEL_MOUNT_BLOCK)
+                    .validBlock(BlocksRegister.LATERAL_WHEEL_MOUNT_BLOCK::get)
                     .renderer(() -> LateralWheelMountRenderer::new)
                     .register();
 

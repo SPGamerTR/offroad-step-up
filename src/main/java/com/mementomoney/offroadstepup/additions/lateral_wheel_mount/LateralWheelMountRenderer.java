@@ -150,7 +150,7 @@ public class LateralWheelMountRenderer extends KineticBlockEntityRenderer<Latera
 
         // spring
         ms.pushPose();
-        ms.translate(0.5, 0.5 + springMountVer, 0.8 - springMountHor); //Spring in and out
+        ms.translate(0.5, 0.5 + springMountVer, 0.8121 - springMountHor); //Spring in and out
         ms.mulPose(Axis.XP.rotation((float) springAngle + Mth.PI / 2.0f));
         ms.translate(-0.5, -0.5 - springMountVer, -0.5 + springMountHor);
 
@@ -179,6 +179,20 @@ public class LateralWheelMountRenderer extends KineticBlockEntityRenderer<Latera
                 .color(SimColors.redstone(be.getClientSteeringSignalRight() / 15.0f))
                 .renderInto(ms, vb);
         ms.popPose();
+
+        // extra shaft
+        Direction facing = be.getBlockState().getValue(LateralWheelMountBlock.HORIZONTAL_FACING);
+        Direction.Axis lateralAxis = facing.getAxis() == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
+
+        SuperByteBuffer shaftBuffer = CachedBuffers.block(shaft(lateralAxis));
+        float angle = getAngleForBe(be.getExtraKinetics(), be.getBlockPos(), lateralAxis);
+
+        if (facing.getAxis() == Direction.Axis.Z) {
+            lateralAxis = facing.getAxis() == Direction.Axis.Z ? Direction.Axis.X : Direction.Axis.X;
+        }
+
+        kineticRotationTransform(shaftBuffer, be.getExtraKinetics(), lateralAxis, angle, light);
+        shaftBuffer.renderInto(ms, buffer.getBuffer(RenderType.solid()));
     }
 
     @Override

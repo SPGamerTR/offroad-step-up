@@ -15,7 +15,7 @@ import static dev.ryanhcode.offroad.index.OffroadBlocks.WHEEL_MOUNT;
 
 public class LateralWheelMountBlockEntity extends WheelMountBlockEntity implements ExtraKinetics {
 
-    private final LateralShaftEntity extraEntity;
+    private final LateralShaftEntity extraShaft;
 
     public int getClientSteeringSignalLeft() {
         return this.clientSteeringSignalLeft;
@@ -26,20 +26,20 @@ public class LateralWheelMountBlockEntity extends WheelMountBlockEntity implemen
 
     public LateralWheelMountBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
-        this.extraEntity = new LateralShaftEntity(type, new ExtraBlockPos(pos), state, this);
+        this.extraShaft = new LateralShaftEntity(type, new ExtraBlockPos(pos), state, this);
     }
 
     @Override
     public void tick() {
         super.tick();
-        if (this.extraEntity != null) {
-            this.extraEntity.tick();
+        if (this.extraShaft != null) {
+            this.extraShaft.tick();
         }
     }
 
     @Override
     public float propagateRotationTo(KineticBlockEntity target, BlockState stateFrom, BlockState stateTo, BlockPos diff, boolean connectedViaAxes, boolean connectedViaCogs) {
-        if (target == this.extraEntity) {
+        if (target == this.extraShaft) {
             return 1.0f;
         }
         return super.propagateRotationTo(target, stateFrom, stateTo, diff, connectedViaAxes, connectedViaCogs);
@@ -47,7 +47,7 @@ public class LateralWheelMountBlockEntity extends WheelMountBlockEntity implemen
 
     @Override
     public @NotNull KineticBlockEntity getExtraKinetics() {
-        return this.extraEntity;
+        return this.extraShaft;
     }
 
     @Override
@@ -84,7 +84,7 @@ public class LateralWheelMountBlockEntity extends WheelMountBlockEntity implemen
         @Override
         public float propagateRotationTo(KineticBlockEntity target, BlockState stateFrom, BlockState stateTo, BlockPos diff, boolean connectedViaAxes, boolean connectedViaCogs) {
             if (target == this.parentBlockEntity) {
-                return 1.0f; // Transfer rotation back to the main wheel mount
+                return 1.0f;
             }
             return super.propagateRotationTo(target, stateFrom, stateTo, diff, connectedViaAxes, connectedViaCogs);
         }

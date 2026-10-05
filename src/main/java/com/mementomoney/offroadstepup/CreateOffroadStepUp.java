@@ -3,7 +3,7 @@ package com.mementomoney.offroadstepup;
 import com.mementomoney.offroadstepup.stuff.BlockEntitiesRegister;
 import com.mementomoney.offroadstepup.stuff.BlocksRegister;
 import com.mementomoney.offroadstepup.stuff.ItemsRegister;
-import com.mementomoney.offroadstepup.stuff.PartialModels;
+import com.mementomoney.offroadstepup.stuff.NaRoPartialModels;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import net.minecraft.resources.ResourceLocation;
 
@@ -28,7 +28,7 @@ public class CreateOffroadStepUp {
 
         REGISTRATE.registerEventListeners(modEventBus);
 
-        PartialModels.init();
+        NaRoPartialModels.init();
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
