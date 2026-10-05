@@ -92,9 +92,9 @@
 			}
 		},
 		{
-			"from": [12, -3, 8],
-			"to": [15, 5, 16],
-			"rotation": {"angle": 0, "axis": "y", "origin": [4, -11, 8]},
+			"from": [11, -3, 8],
+			"to": [14, 5, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [3, -11, 8]},
 			"faces": {
 				"north": {"uv": [6, 11, 10, 12.5], "rotation": 90, "texture": "#2"},
 				"east": {"uv": [6, 12, 10, 16], "rotation": 90, "texture": "#2"},

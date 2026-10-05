@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "offroadstepup:block/lateral_wheel_mount/block",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "offroadstepup:block/lateral_wheel_mount/block"
+    },
+    "facing=south": {
+      "model": "offroadstepup:block/lateral_wheel_mount/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "offroadstepup:block/lateral_wheel_mount/block",
+      "y": 270
+    }
+  }
+}

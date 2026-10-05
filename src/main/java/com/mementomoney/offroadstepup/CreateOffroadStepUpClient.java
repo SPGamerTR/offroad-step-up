@@ -1,20 +1,16 @@
 package com.mementomoney.offroadstepup;
 
 import com.mementomoney.offroadstepup.additions.compact_wheel_mount.CompactWheelMountRenderer;
+import com.mementomoney.offroadstepup.additions.lateral_wheel_mount.LateralWheelMountRenderer;
 import com.mementomoney.offroadstepup.stuff.BlockEntitiesRegister;
-import dev.ryanhcode.offroad.content.blocks.wheel_mount.WheelMountRenderer;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.common.NeoForge;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
 @Mod(value = CreateOffroadStepUp.MODID, dist = Dist.CLIENT)
@@ -34,6 +30,11 @@ public class CreateOffroadStepUpClient {
         event.registerBlockEntityRenderer(
                 BlockEntitiesRegister.COMPACT_WHEEL_MOUNT.get(),
                 CompactWheelMountRenderer::new
+        );
+
+        event.registerBlockEntityRenderer(
+                BlockEntitiesRegister.LATERAL_WHEEL_MOUNT.get(),
+                LateralWheelMountRenderer::new
         );
     }
 }

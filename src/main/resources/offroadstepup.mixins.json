@@ -3,7 +3,8 @@
   "package": "com.mementomoney.offroadstepup.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "CompactWheelMountReposMixin"
+    "CompactWheelMountReposMixin",
+    "LateralWheelMountReposMixin"
   ],
   "injectors": {
     "defaultRequire": 1
