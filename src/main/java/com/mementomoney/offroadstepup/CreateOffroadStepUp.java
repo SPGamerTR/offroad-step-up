@@ -1,5 +1,6 @@
 package com.mementomoney.offroadstepup;
 
+import com.mementomoney.offroadstepup.compat.create_avionics.CreateAvionicsCompat;
 import com.mementomoney.offroadstepup.stuff.BlockEntitiesRegister;
 import com.mementomoney.offroadstepup.stuff.BlocksRegister;
 import com.mementomoney.offroadstepup.stuff.ItemsRegister;
@@ -52,6 +53,10 @@ public class CreateOffroadStepUp {
                 ResourceLocation.fromNamespaceAndPath(CreateOffroadStepUp.MODID, "tiny_tire"),
                 ResourceLocation.fromNamespaceAndPath("offroad", "offroad")
         );
+
+        // Mod compatibilities
+        //Create Avionics & CC: Tweaked
+        CreateAvionicsCompat.init();
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }

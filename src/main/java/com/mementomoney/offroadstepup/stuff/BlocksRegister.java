@@ -1,9 +1,9 @@
 package com.mementomoney.offroadstepup.stuff;
 
 
-import com.mementomoney.offroadstepup.additions.automobile_transmission.AutomobileTransmissionBlock;
+//import com.mementomoney.offroadstepup.additions.automobile_transmission.AutomobileTransmissionBlock;
 import com.mementomoney.offroadstepup.additions.compact_wheel_mount.CompactWheelMountBlock;
-import com.mementomoney.offroadstepup.additions.fuel_line.FuelLineBlock;
+//import com.mementomoney.offroadstepup.additions.fuel_line.FuelLineBlock;
 import com.mementomoney.offroadstepup.additions.lateral_wheel_mount.LateralWheelMountBlock;
 import com.simibubi.create.AllTags;
 import com.simibubi.create.content.contraptions.actors.roller.RollerBlockItem;
@@ -42,34 +42,34 @@ public class BlocksRegister {
                     .transform(customItemModel())
                     .register();
 
-    public static final BlockEntry<FuelLineBlock> FUEL_LINE_BLOCK =
-            REGISTRATE.block("fuel_line", FuelLineBlock::new)
-                    .initialProperties(SharedProperties::copperMetal)
-                    .properties(p -> p.forceSolidOff().sound(SoundType.METAL))
-                    .transform(pickaxeOnly())
-                    //.blockstate(BlockStateGen.pipe())
-                    //.onRegister(REGISTRATE.blockModel(() -> PipeAttachmentModel::withAO))
-                    .item()
-                    .transform(customItemModel())
-                    .register();
+//    public static final BlockEntry<FuelLineBlock> FUEL_LINE_BLOCK =
+//            REGISTRATE.block("fuel_line", FuelLineBlock::new)
+//                    .initialProperties(SharedProperties::copperMetal)
+//                    .properties(p -> p.forceSolidOff().sound(SoundType.METAL))
+//                    .transform(pickaxeOnly())
+//                    //.blockstate(BlockStateGen.pipe())
+//                    //.onRegister(REGISTRATE.blockModel(() -> PipeAttachmentModel::withAO))
+//                    .item()
+//                    .transform(customItemModel())
+//                    .register();
 
-    public static final BlockEntry<AutomobileTransmissionBlock> AUTOMOBILE_TRANSMISSION_BLOCK =
-            REGISTRATE.block("automobile_transmission", AutomobileTransmissionBlock::new)
-                    .initialProperties(SharedProperties::stone)
-                    .properties((p) -> p.noOcclusion()
-                            .isRedstoneConductor(BlocksRegister::never))
-                    .addLayer(() -> RenderType::cutoutMipped)
-                    .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, s -> {
-                        String suffix = s.getValue(AutomobileTransmissionBlock.POWERED) ? "_on" : "";
-                        ResourceLocation path = Simulated.path("block/" + c.getName() + "/block" + suffix);
-                        return p.models().getExistingFile(path);
-                    }))
-                    .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
-                    .tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                    .tag(BlockTags.MINEABLE_WITH_AXE)
-                    .item()
-                    .transform(customItemModel())
-                    .register();
+//    public static final BlockEntry<AutomobileTransmissionBlock> AUTOMOBILE_TRANSMISSION_BLOCK =
+//            REGISTRATE.block("automobile_transmission", AutomobileTransmissionBlock::new)
+//                    .initialProperties(SharedProperties::stone)
+//                    .properties((p) -> p.noOcclusion()
+//                            .isRedstoneConductor(BlocksRegister::never))
+//                    .addLayer(() -> RenderType::cutoutMipped)
+//                    .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, s -> {
+//                        String suffix = s.getValue(AutomobileTransmissionBlock.POWERED) ? "_on" : "";
+//                        ResourceLocation path = Simulated.path("block/" + c.getName() + "/block" + suffix);
+//                        return p.models().getExistingFile(path);
+//                    }))
+//                    .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
+//                    .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+//                    .tag(BlockTags.MINEABLE_WITH_AXE)
+//                    .item()
+//                    .transform(customItemModel())
+//                    .register();
 
     //Experimental
     public static final BlockEntry<LateralWheelMountBlock> LATERAL_WHEEL_MOUNT_BLOCK =

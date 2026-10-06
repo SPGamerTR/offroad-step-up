@@ -18,11 +18,11 @@ public class ItemsRegister {
                     .model(AssetLookup.itemModelWithPartials())
                     .register();
 
-    public static final ItemEntry<Item> STICK_TWO =
-            REGISTRATE.item("stick_two", Item::new)
-                    .properties(x -> x
-                            .component(OffroadDataComponents.TIRE, CustomTireLike.TINY_TIRE))
-                    .register();
+//    public static final ItemEntry<Item> STICK_TWO =
+//            REGISTRATE.item("stick_two", Item::new)
+//                    .properties(x -> x
+//                            .component(OffroadDataComponents.TIRE, CustomTireLike.TINY_TIRE))
+//                    .register();
 
     public static void register() {
     }
