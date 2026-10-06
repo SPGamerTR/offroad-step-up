@@ -1,5 +1,6 @@
 package com.mementomoney.offroadstepup.additions.compact_wheel_mount;
 
+import com.mementomoney.offroadstepup.stuff.NarrowRoadsPartialModels;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -50,28 +51,28 @@ public class CompactWheelMountRenderer extends KineticBlockEntityRenderer<Compac
 
         final SuperByteBuffer diodeLeft = CachedBuffers.partial(OffroadPartialModels.DIODE_LEFT, blockState);
         final SuperByteBuffer diodeRight = CachedBuffers.partial(OffroadPartialModels.DIODE_RIGHT, blockState);
-        final SuperByteBuffer teleOuter = CachedBuffers.partial(OffroadPartialModels.TELE_OUTER, blockState);
-        final SuperByteBuffer teleInner = CachedBuffers.partial(OffroadPartialModels.TELE_INNER, blockState);
-        final SuperByteBuffer teleMount = CachedBuffers.partial(OffroadPartialModels.TELE_MOUNT, blockState);
-        final SuperByteBuffer springTop = CachedBuffers.partial(OffroadPartialModels.SPRING_UPPER, blockState);
-        final SuperByteBuffer springBottom = CachedBuffers.partial(OffroadPartialModels.SPRING_LOWER, blockState);
-        final SuperByteBuffer springMiddle = CachedBuffers.partial(OffroadPartialModels.SPRING_MIDDLE, blockState);
+        final SuperByteBuffer teleOuter = CachedBuffers.partial(NarrowRoadsPartialModels.COMPACT_TELE_OUTER, blockState);
+        final SuperByteBuffer teleInner = CachedBuffers.partial(NarrowRoadsPartialModels.COMPACT_TELE_INNER, blockState);
+        final SuperByteBuffer teleMount = CachedBuffers.partial(NarrowRoadsPartialModels.COMPACT_TELE_MOUNT, blockState);
+        final SuperByteBuffer springTop = CachedBuffers.partial(NarrowRoadsPartialModels.COMPACT_SPRING_UPPER, blockState);
+        final SuperByteBuffer springBottom = CachedBuffers.partial(NarrowRoadsPartialModels.COMPACT_SPRING_LOWER, blockState);
+        final SuperByteBuffer springMiddle = CachedBuffers.partial(NarrowRoadsPartialModels.COMPACT_SPRING_MIDDLE, blockState);
 
-        final double wheelPivotOffsetHor = 10.0 / 16.0; //Wheel in and out
+        final double wheelPivotOffsetHor = -5.0 / 16.0; //Wheel in and out. OR NOT!!! It offsets the tele now, idk man I can't understand this :=(
         final double springWheelPivotOffsetHor = 12.0 / 16.0;
         final double springWheelPivotOffsetVer = -2.0 / 16.0;
 
         final double horizontalWheelPosition = 6.0 / 16.0;
         final double verticalWheelPosition = -be.getLerpedExtension(partialTicks);
 
-        final double teleMountHor = 0.0 / 16.0;
-        final double teleMountVer = -6.0 / 16.0;
+        final double teleMountHor = 4.0 / 16.0;
+        final double teleMountVer = -5.0 / 16.0;
 
-        final double springMountHor = -6.0 / 16.0; //Spring something offset idk
+        final double springMountHor = -6.0 / 16.0; //Spring straightening
         final double springMountVer = 7.0 / 16.0;
 
-        final double teleAngle = Math.atan2(verticalWheelPosition - teleMountVer, horizontalWheelPosition - wheelPivotOffsetHor - teleMountHor);
-        final double teleDistance = new Vector2d(verticalWheelPosition - teleMountVer, horizontalWheelPosition - wheelPivotOffsetHor - teleMountHor).length();
+        final double teleAngle = Math.atan2(verticalWheelPosition - teleMountVer + 2, horizontalWheelPosition - wheelPivotOffsetHor - teleMountHor);
+        final double teleDistance = new Vector2d((verticalWheelPosition - teleMountVer)+0.7, (horizontalWheelPosition - wheelPivotOffsetHor - teleMountHor)-1).length();
 
         final double springAngle = Math.atan2(verticalWheelPosition - springWheelPivotOffsetVer - springMountVer, horizontalWheelPosition - springWheelPivotOffsetHor - springMountHor);
         final double springDistance = new Vector2d(verticalWheelPosition - springWheelPivotOffsetVer - springMountVer, horizontalWheelPosition - springWheelPivotOffsetHor - springMountHor).length();
@@ -86,7 +87,7 @@ public class CompactWheelMountRenderer extends KineticBlockEntityRenderer<Compac
         // wheel & telescope
         ms.pushPose();
         ms.pushPose();
-        ms.translate(0.0, -6.0 / 16.0, 0.0); //Back of the wheel mounting thingy
+        ms.translate(0.0, -8.5 / 16.0, 5.0 / 16.0); //Tele offset
         ms.translate(0.5, 0.5, 0.5);
         ms.mulPose(Axis.XP.rotation((float) teleAngle));
         ms.translate(-0.5, -0.5, -0.5);
@@ -98,14 +99,14 @@ public class CompactWheelMountRenderer extends KineticBlockEntityRenderer<Compac
         ms.pushPose();
         ms.translate(0.0, verticalWheelPosition, 26.0 / 16.0 - horizontalWheelPosition);
 
-        ms.translate(0.5, 0.5, 0.5);
+        ms.translate(0.5, 0.5, 0.5); //wheel AND mount offset
         ms.rotateAround(Axis.YP.rotation((float) be.getLerpedYaw(partialTicks)), 0.0F, 0.0F, (float) (-horizontalWheelPosition - 10.0 / 16.0));
-        ms.translate(-0.5, -0.5, -0.5);
+        ms.translate(-0.5, -0.5, -0.5); //wheel AND mount offset AGAIN
 
         teleMount.light(light).renderInto(ms, vb);
 
-        ms.translate(0.5, 0.5, 0.5);
-        ms.translate(0.0, 0.0, -26.0 / 16.0f);
+        ms.translate(0.5, 0.5, 0.5); //wheel offset but don't use this unless toying around
+        ms.translate(0.0, 0.0, -26.0 / 16.0f); //wheel offset but don't use this unless toying around
 
         final double signMultiplier = -be.getLerpedAngle(partialTicks)
                 * (direction.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1.0 : -1.0)

@@ -86,7 +86,6 @@ public class BlocksRegister {
                     .transform(customItemModel())
                     .register();
 
-
     private static Boolean never(final BlockState state, final BlockGetter blockGetter, final BlockPos pos) {
         return false;
     }

@@ -1,15 +1,20 @@
 package com.mementomoney.offroadstepup.additions.lateral_wheel_mount;
 
 import com.mementomoney.offroadstepup.stuff.BlockEntitiesRegister;
+import com.simibubi.create.AllShapes;
 import com.simibubi.create.content.kinetics.base.IRotate;
 import dev.ryanhcode.offroad.content.blocks.wheel_mount.WheelMountBlock;
 import dev.ryanhcode.offroad.content.blocks.wheel_mount.WheelMountBlockEntity;
 import dev.simulated_team.simulated.util.extra_kinetics.ExtraKinetics;
+import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class LateralWheelMountBlock extends WheelMountBlock implements ExtraKinetics.ExtraKineticsBlock {
 
@@ -49,5 +54,11 @@ public class LateralWheelMountBlock extends WheelMountBlock implements ExtraKine
     @SuppressWarnings("unchecked")
     public Class<WheelMountBlockEntity> getBlockEntityClass() {
         return (Class<WheelMountBlockEntity>) (Class<?>) LateralWheelMountBlockEntity.class;
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
+        VoxelShaper voxelShaper = AllShapes.STEP_TOP;
+        return voxelShaper.get(pState.getValue(HORIZONTAL_FACING).getOpposite());
     }
 }

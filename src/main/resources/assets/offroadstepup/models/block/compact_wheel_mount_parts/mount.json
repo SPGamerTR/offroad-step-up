@@ -1,19 +1,23 @@
 {
-	"format_version": "1.9.0",
+	"format_version": "1.21.6",
 	"credit": "Made with Blockbench",
 	"texture_size": [32, 32],
 	"textures": {
-		"2": "offroadstepup:block/suspension_0",
-		"particle": "offroadstepup:block/custom_break_particles/suspension_mount"
+		"1": "offroadstepup:block/suspension_0",
+		"particle": "offroadstepup:block/suspension_1"
 	},
 	"elements": [
 		{
-			"name": "diode",
-			"from": [11.99, 4.99, 7.99],
-			"to": [14.01, 9.01, 10.01],
-			"rotation": {"angle": 0, "axis": "y", "origin": [12, 5, 8]},
+			"from": [4.98, 4.98, -12.02],
+			"to": [11.02, 11.02, -3.98],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 8, -1]},
 			"faces": {
-				"north": {"uv": [14, 9, 12, 8], "rotation": 90, "texture": "#2"}
+				"north": {"uv": [6.5, 12.5, 9.52, 15.52], "texture": "#1"},
+				"east": {"uv": [6.5, 8.5, 9.52, 12.52], "rotation": 270, "texture": "#1"},
+				"south": {"uv": [10.5, 12.52, 13.52, 9.5], "texture": "#1"},
+				"west": {"uv": [6.5, 8.5, 9.52, 12.52], "rotation": 90, "texture": "#1"},
+				"up": {"uv": [6.5, 8.5, 9.52, 12.52], "rotation": 180, "texture": "#1"},
+				"down": {"uv": [6.5, 8.5, 9.52, 12.52], "texture": "#1"}
 			}
 		}
 	],
@@ -42,7 +46,7 @@
 		},
 		"gui": {
 			"rotation": [30, -135, 0],
-			"scale": [0.525, 0.525, 0.525]
+			"scale": [0.625, 0.625, 0.625]
 		},
 		"fixed": {
 			"scale": [0.5, 0.5, 0.5]
@@ -50,8 +54,8 @@
 	},
 	"groups": [
 		{
-			"name": "left_diode",
-			"origin": [12, 5, -4],
+			"name": "tele17",
+			"origin": [0, -7, 0],
 			"scope": 0,
 			"color": 0,
 			"children": [0]
