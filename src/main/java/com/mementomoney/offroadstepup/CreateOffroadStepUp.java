@@ -7,6 +7,7 @@ import com.mementomoney.offroadstepup.stuff.ItemsRegister;
 import com.mementomoney.offroadstepup.stuff.NarrowRoadsPartialModels;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import dev.simulated_team.simulated.registrate.SimulatedRegistrate;
+import dev.simulated_team.simulated.service.SimPlatformService;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 
@@ -55,8 +56,11 @@ public class CreateOffroadStepUp {
         );
 
         // Mod compatibilities
+
         //Create Avionics & CC: Tweaked
-        CreateAvionicsCompat.init();
+        if (SimPlatformService.INSTANCE.isLoaded("create_avionics")) {
+            CreateAvionicsCompat.init();
+        }
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
