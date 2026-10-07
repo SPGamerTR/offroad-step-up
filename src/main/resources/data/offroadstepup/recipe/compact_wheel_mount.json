@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "offroad:wheel_mount"
+    },
+    {
+      "item": "simulated:spring"
+    }
+  ],
+  "result": {
+    "id": "offroadstepup:compact_wheel_mount",
+    "count": 2
+  }
+}

@@ -9,13 +9,9 @@ import com.simibubi.create.AllTags;
 import com.simibubi.create.content.contraptions.actors.roller.RollerBlockItem;
 import com.simibubi.create.foundation.data.BlockStateGen;
 import com.simibubi.create.foundation.data.SharedProperties;
-import dev.simulated_team.simulated.Simulated;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 
@@ -24,7 +20,6 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 import static com.mementomoney.offroadstepup.CreateOffroadStepUp.REGISTRATE;
 import static com.simibubi.create.foundation.data.ModelGen.customItemModel;
 import static com.simibubi.create.foundation.data.TagGen.axeOrPickaxe;
-import static com.simibubi.create.foundation.data.TagGen.pickaxeOnly;
 
 public class BlocksRegister {
 
@@ -38,6 +33,7 @@ public class BlocksRegister {
                     .addLayer(() -> RenderType::cutoutMipped)
                     .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
                     .blockstate(BlockStateGen.horizontalBlockProvider(true))
+                    //.transform(OffroadStress.setImpact(16.0))
                     .item(RollerBlockItem::new)
                     .transform(customItemModel())
                     .register();
@@ -85,10 +81,6 @@ public class BlocksRegister {
                     .item(RollerBlockItem::new)
                     .transform(customItemModel())
                     .register();
-
-    private static Boolean never(final BlockState state, final BlockGetter blockGetter, final BlockPos pos) {
-        return false;
-    }
 
     public static void register() {}
 }

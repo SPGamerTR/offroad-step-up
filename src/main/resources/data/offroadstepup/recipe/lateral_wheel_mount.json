@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:shaft"
+    },
+    {
+      "item": "offroadstepup:compact_wheel_mount"
+    }
+  ],
+  "result": {
+    "id": "offroadstepup:lateral_wheel_mount",
+    "count": 1
+  }
+}
