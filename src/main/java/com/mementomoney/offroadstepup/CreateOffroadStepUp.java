@@ -17,8 +17,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.ModContainer;
 
-import static com.mementomoney.offroadstepup.stuff.BlocksRegister.COMPACT_WHEEL_MOUNT_BLOCK;
-import static com.mementomoney.offroadstepup.stuff.BlocksRegister.LATERAL_WHEEL_MOUNT_BLOCK;
+import static com.mementomoney.offroadstepup.stuff.BlocksRegister.*;
 import static com.mementomoney.offroadstepup.stuff.ItemsRegister.TINY_TIRE;
 
 @Mod(CreateOffroadStepUp.MODID)
@@ -40,6 +39,7 @@ public class CreateOffroadStepUp {
         // Creative Inventory putting and sorting
         SimulatedRegistrate.TAB_ITEMS.add(COMPACT_WHEEL_MOUNT_BLOCK::asItem);
         SimulatedRegistrate.TAB_ITEMS.add(LATERAL_WHEEL_MOUNT_BLOCK::asItem);
+        SimulatedRegistrate.TAB_ITEMS.add(CENTERED_WHEEL_MOUNT_BLOCK::asItem);
         SimulatedRegistrate.TAB_ITEMS.add(TINY_TIRE::asItem);
 
         SimulatedRegistrate.ITEM_TO_SECTION.put(
@@ -48,6 +48,10 @@ public class CreateOffroadStepUp {
         );
         SimulatedRegistrate.ITEM_TO_SECTION.put(
                 ResourceLocation.fromNamespaceAndPath(CreateOffroadStepUp.MODID, "lateral_wheel_mount"),
+                ResourceLocation.fromNamespaceAndPath("offroad", "offroad")
+        );
+        SimulatedRegistrate.ITEM_TO_SECTION.put(
+                ResourceLocation.fromNamespaceAndPath(CreateOffroadStepUp.MODID, "centered_wheel_mount"),
                 ResourceLocation.fromNamespaceAndPath("offroad", "offroad")
         );
         SimulatedRegistrate.ITEM_TO_SECTION.put(

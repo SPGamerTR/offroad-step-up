@@ -2,6 +2,7 @@ package com.mementomoney.offroadstepup.stuff;
 
 
 //import com.mementomoney.offroadstepup.additions.automobile_transmission.AutomobileTransmissionBlock;
+import com.mementomoney.offroadstepup.additions.centered_wheel_mount.CenteredWheelMountBlock;
 import com.mementomoney.offroadstepup.additions.compact_wheel_mount.CompactWheelMountBlock;
 //import com.mementomoney.offroadstepup.additions.fuel_line.FuelLineBlock;
 import com.mementomoney.offroadstepup.additions.lateral_wheel_mount.LateralWheelMountBlock;
@@ -31,9 +32,21 @@ public class BlocksRegister {
                             .isRedstoneConductor((state, level, pos) -> false))
                     .transform(axeOrPickaxe())
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
                     .blockstate(BlockStateGen.horizontalBlockProvider(true))
                     //.transform(OffroadStress.setImpact(16.0))
+                    .item(RollerBlockItem::new)
+                    .transform(customItemModel())
+                    .register();
+
+    public static final BlockEntry<LateralWheelMountBlock> LATERAL_WHEEL_MOUNT_BLOCK =
+            REGISTRATE.block("lateral_wheel_mount", LateralWheelMountBlock::new)
+                    .initialProperties(SharedProperties::stone)
+                    .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                            .noOcclusion()
+                            .isRedstoneConductor((state, level, pos) -> false))
+                    .transform(axeOrPickaxe())
+                    .addLayer(() -> RenderType::cutoutMipped)
+                    .blockstate(BlockStateGen.horizontalBlockProvider(true))
                     .item(RollerBlockItem::new)
                     .transform(customItemModel())
                     .register();
@@ -68,15 +81,14 @@ public class BlocksRegister {
 //                    .register();
 
     //Experimental
-    public static final BlockEntry<LateralWheelMountBlock> LATERAL_WHEEL_MOUNT_BLOCK =
-            REGISTRATE.block("lateral_wheel_mount", LateralWheelMountBlock::new)
+    public static final BlockEntry<CenteredWheelMountBlock> CENTERED_WHEEL_MOUNT_BLOCK =
+            REGISTRATE.block("centered_wheel_mount", CenteredWheelMountBlock::new)
                     .initialProperties(SharedProperties::stone)
                     .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
                             .noOcclusion()
                             .isRedstoneConductor((state, level, pos) -> false))
                     .transform(axeOrPickaxe())
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
                     .blockstate(BlockStateGen.horizontalBlockProvider(true))
                     .item(RollerBlockItem::new)
                     .transform(customItemModel())

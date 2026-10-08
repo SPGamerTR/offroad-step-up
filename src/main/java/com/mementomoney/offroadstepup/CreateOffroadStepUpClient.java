@@ -1,5 +1,6 @@
 package com.mementomoney.offroadstepup;
 
+import com.mementomoney.offroadstepup.additions.centered_wheel_mount.CenteredWheelMountRenderer;
 import com.mementomoney.offroadstepup.additions.compact_wheel_mount.CompactWheelMountRenderer;
 import com.mementomoney.offroadstepup.additions.lateral_wheel_mount.LateralWheelMountRenderer;
 import com.mementomoney.offroadstepup.stuff.BlockEntitiesRegister;
@@ -35,6 +36,11 @@ public class CreateOffroadStepUpClient {
         event.registerBlockEntityRenderer(
                 BlockEntitiesRegister.LATERAL_WHEEL_MOUNT.get(),
                 LateralWheelMountRenderer::new
+        );
+
+        event.registerBlockEntityRenderer(
+                BlockEntitiesRegister.CENTERED_WHEEL_MOUNT.get(),
+                CenteredWheelMountRenderer::new
         );
     }
 }

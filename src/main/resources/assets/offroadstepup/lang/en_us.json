@@ -1,5 +1,6 @@
 {
   "block.offroadstepup.compact_wheel_mount": "Compact Wheel Mount",
   "item.offroadstepup.tiny_tire": "Tiny Tire",
-  "block.offroadstepup.lateral_wheel_mount": "Lateral Wheel Mount"
+  "block.offroadstepup.lateral_wheel_mount": "Lateral Wheel Mount",
+  "block.offroadstepup.centered_wheel_mount": "Centered Wheel Mount"
 }

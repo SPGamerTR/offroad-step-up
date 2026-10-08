@@ -1,6 +1,8 @@
 package com.mementomoney.offroadstepup.stuff;
 
 //import com.mementomoney.offroadstepup.additions.automobile_transmission.AutomobileTransmissionBlockEntity;
+import com.mementomoney.offroadstepup.additions.centered_wheel_mount.CenteredWheelMountBlockEntity;
+import com.mementomoney.offroadstepup.additions.centered_wheel_mount.CenteredWheelMountRenderer;
 import com.mementomoney.offroadstepup.additions.compact_wheel_mount.CompactWheelMountBlockEntity;
 import com.mementomoney.offroadstepup.additions.compact_wheel_mount.CompactWheelMountRenderer;
 import com.mementomoney.offroadstepup.additions.lateral_wheel_mount.LateralWheelMountBlockEntity;
@@ -18,6 +20,12 @@ public class BlockEntitiesRegister {
                     .renderer(() -> CompactWheelMountRenderer::new)
                     .register();
 
+    public static final BlockEntityEntry<LateralWheelMountBlockEntity> LATERAL_WHEEL_MOUNT =
+            REGISTRATE.blockEntity("lateral_wheel_mount", LateralWheelMountBlockEntity::new)
+                    .validBlock(BlocksRegister.LATERAL_WHEEL_MOUNT_BLOCK::get)
+                    .renderer(() -> LateralWheelMountRenderer::new)
+                    .register();
+
 //    public static final BlockEntityEntry<FluidPipeBlockEntity> FUEL_LINE =
 //            REGISTRATE.blockEntity("fuel_line", FluidPipeBlockEntity::new)
 //                .validBlock(BlocksRegister.FUEL_LINE_BLOCK)
@@ -29,10 +37,10 @@ public class BlockEntitiesRegister {
 //                    .register();
 
     //Experimental
-    public static final BlockEntityEntry<LateralWheelMountBlockEntity> LATERAL_WHEEL_MOUNT =
-            REGISTRATE.blockEntity("lateral_wheel_mount", LateralWheelMountBlockEntity::new)
-                    .validBlock(BlocksRegister.LATERAL_WHEEL_MOUNT_BLOCK::get)
-                    .renderer(() -> LateralWheelMountRenderer::new)
+    public static final BlockEntityEntry<CenteredWheelMountBlockEntity> CENTERED_WHEEL_MOUNT =
+            REGISTRATE.blockEntity("centered_wheel_mount", CenteredWheelMountBlockEntity::new)
+                    .validBlock(BlocksRegister.CENTERED_WHEEL_MOUNT_BLOCK::get)
+                    .renderer(() -> CenteredWheelMountRenderer::new)
                     .register();
 
     public static void register() {}
