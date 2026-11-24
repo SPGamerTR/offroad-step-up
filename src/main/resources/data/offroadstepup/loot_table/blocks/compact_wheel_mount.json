@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "offroadstepup:compact_wheel_mount"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

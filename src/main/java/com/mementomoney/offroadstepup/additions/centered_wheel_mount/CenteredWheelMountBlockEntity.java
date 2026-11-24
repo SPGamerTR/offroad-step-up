@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import static dev.ryanhcode.offroad.index.OffroadBlocks.WHEEL_MOUNT;
 
@@ -18,7 +17,7 @@ public class CenteredWheelMountBlockEntity extends WheelMountBlockEntity {
     public int getClientSteeringSignalRight() {
         return this.clientSteeringSignalRight;
     }
-    //Don't delete these two
+    //Don't delete these two, also, useful for smart wheel mount probably
 
     public CenteredWheelMountBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);

@@ -23,15 +23,12 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector2d;
-
-import java.util.Objects;
 
 public class CenteredWheelMountRenderer extends KineticBlockEntityRenderer<CenteredWheelMountBlockEntity> {
     public CenteredWheelMountRenderer(final BlockEntityRendererProvider.Context context) {
@@ -116,11 +113,11 @@ public class CenteredWheelMountRenderer extends KineticBlockEntityRenderer<Cente
         ms.popPose();
 
         ms.pushPose();
-        ms.translate(0.0, verticalWheelPosition, 26.0 / 16.0 - horizontalWheelPosition);
+        ms.translate(0.0, verticalWheelPosition, 0.0);
 
         ms.translate(0.5, 0.5, 0.5); //wheel AND mount offset
-        ms.rotateAround(Axis.YP.rotation((float) be.getLerpedYaw(partialTicks)), 0.0F, 0.0F, (float) (-horizontalWheelPosition - 10.0 / 16.0));
-        ms.translate(-0.5, -0.5, -0.5); //wheel AND mount offset AGAIN
+        ms.mulPose(Axis.YP.rotation((float) be.getLerpedYaw(partialTicks)));
+        ms.translate(-0.7375, -0.5, 0.5); //wheel AND mount offset AGAIN
 
         //teleMount.light(light).renderInto(ms, vb);
 
@@ -170,6 +167,12 @@ public class CenteredWheelMountRenderer extends KineticBlockEntityRenderer<Cente
 
         // springs
         ms.pushPose();
+
+        //turn with wheel
+        ms.translate(0.5, 0.5, 0.5);
+        ms.mulPose(Axis.YP.rotation((float) be.getLerpedYaw(partialTicks) - Mth.HALF_PI));
+        ms.translate(-0.5, -0.5, -0.5);
+
         ms.translate(0.9373, 0.5 + springMountVer, 0.937 - springMountHor);
         ms.mulPose(Axis.XP.rotation((float) springAngle + Mth.PI / 2.0f));
         ms.translate(-0.5, -0.5 - springMountVer, -0.5 + springMountHor);
@@ -191,6 +194,12 @@ public class CenteredWheelMountRenderer extends KineticBlockEntityRenderer<Cente
         ms.popPose();
 
         ms.pushPose();
+
+        //turn with wheel
+        ms.translate(0.5, 0.5, 0.5);
+        ms.mulPose(Axis.YP.rotation((float) be.getLerpedYaw(partialTicks) - Mth.HALF_PI));
+        ms.translate(-0.5, -0.5, -0.5);
+
         ms.translate(0.0625, 0.5 + springMountVer2, 0.937 - springMountHor2);
         ms.mulPose(Axis.XP.rotation((float) springAngle2 + Mth.PI / 2.0f));
         ms.translate(-0.5, -0.5 - springMountVer2, -0.5 + springMountHor2);
@@ -212,12 +221,12 @@ public class CenteredWheelMountRenderer extends KineticBlockEntityRenderer<Cente
         ms.popPose();
 
         diodeLeft.light(light)
-                .translate(0.0f, 0.31f, 0.438f)
+                .translate(0.0f, 0.31f, -0.062f)
                 .color(SimColors.redstone(be.getClientSteeringSignalLeft() / 15.0f))
                 .renderInto(ms, vb);
 
         diodeRight.light(light)
-                .translate(0.0f, 0.31f, 0.438f)
+                .translate(0.0f, 0.31f, -0.062f)
                 .color(SimColors.redstone(be.getClientSteeringSignalRight() / 15.0f))
                 .renderInto(ms, vb);
         ms.popPose();

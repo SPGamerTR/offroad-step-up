@@ -34,8 +34,14 @@ repositories {
                 url = "https://api.modrinth.com/maven"
             }
         }
+        forRepository {
+            maven { url = "https://maven.ryanhcode.dev/releases" }
+        }
         filter {
             includeGroup "maven.modrinth"
+        }
+        filter {
+            includeGroup("dev.ryanhcode.sable-companion")
         }
     }
     maven { url = "https://maven.createmod.net" } // Create, Ponder, Flywheel
@@ -166,6 +172,14 @@ dependencies {
 
     compileOnly("maven.modrinth:gu7yAYhd:1ewzHZYg")
     compileOnly("maven.modrinth:h4nsLvjf:9siqVCcu")
+
+    jarJar(api("dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:[${project.sable_companion_version},)")) {
+        version {
+            prefer(project.sable_companion_version)
+        }
+    }
+
+    compileOnly("maven.modrinth:3KUWeVhG:aVvFKGJZ")
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
